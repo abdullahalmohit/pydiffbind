@@ -5,23 +5,49 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pydiffbind"
 version = "0.3.0"
-description = "Differential binding analysis of ChIP-seq / ATAC-seq data in Python, inspired by R/Bioconductor DiffBind"
+description = "Differential binding analysis and ChIPseeker-style annotation of ChIP-seq data in Python, inspired by R/Bioconductor DiffBind and ChIPseeker"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
-keywords = ["ChIP-seq", "ATAC-seq", "differential binding", "bioinformatics", "DiffBind"]
+authors = [{ name = "abdullahalmohit", email = "mohit.jami825@gmail.com" }]
+keywords = [
+    "ChIP-seq",
+    "differential binding",
+    "genomic annotation",
+    "bioinformatics",
+    "DiffBind",
+    "ChIPseeker",
+    "epigenomics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
 dependencies = [
     "numpy",
     "pandas",
     "scipy",
     "pysam",
-    "pydeseq2>=0.4",
+    "pydeseq2>=0.5",
     "matplotlib",
     "scikit-learn",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/abdullahalmohit/pydiffbind"
+Repository = "https://github.com/abdullahalmohit/pydiffbind"
+Issues = "https://github.com/abdullahalmohit/pydiffbind/issues"
 
 [project.scripts]
 pydiffbind = "pydiffbind.cli:main"
