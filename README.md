@@ -6,7 +6,7 @@ Peaks + BAMs in, statistically differential sites out (DESeq2 via PyDESeq2).
 ## Install
 
 ```bash
-pip install .            # from this directory
+pip install pydiffbind           
 # or for development
 pip install -e ".[dev]"
 ```
