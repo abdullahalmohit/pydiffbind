@@ -54,3 +54,21 @@ def test_promoter_bins_default_region(tmp_path):
     r = a.annotate_chipseeker(regs([(1500, 1600), (2500, 2560)]))   # 500 and 1500 bp from TSS 1000
     assert r.loc["r0", "annotation"] == "Promoter (<=1kb)" and r.loc["r0", "distanceToTSS"] == 500
     assert r.loc["r1", "annotation"] == "Promoter (1-2kb)" and r.loc["r1", "distanceToTSS"] == 1500
+
+
+def test_minus_strand_utr_inference_and_noncoding(tmp_path):
+    # minus-strand coding gene: exons [10000,10500) and [11000,11600); CDS spans [10200,11300).
+    # Transcription runs right-to-left, so the right part (11300-11600) is the 5' UTR
+    # and the left part (10000-10200) is the 3' UTR; the intron between exons is never UTR.
+    g = "\n".join([
+        f'{C}\tRefSeq\tgene\t10001\t11600\t.\t-\t.\tgene_id "M1";',
+        f'{C}\tRefSeq\texon\t10001\t10500\t.\t-\t.\tgene_id "M1"; transcript_id "TM";',
+        f'{C}\tRefSeq\texon\t11001\t11600\t.\t-\t.\tgene_id "M1"; transcript_id "TM";',
+        f'{C}\tRefSeq\tCDS\t10201\t10500\t.\t-\t0\tgene_id "M1"; transcript_id "TM";',
+        f'{C}\tRefSeq\tCDS\t11001\t11300\t.\t-\t0\tgene_id "M1"; transcript_id "TM";',
+    ]) + "\n"
+    p = tmp_path / "m.gtf"; p.write_text(g)
+    a = Annotation.from_file(str(p))
+    r = a.annotate_chipseeker(regs([(11400, 11500), (10050, 10150), (10300, 10400), (10600, 10900)]),
+                              tss_region=(-50, 50), downstream=10)
+    assert list(r["annotation"]) == ["5' UTR", "3' UTR", "Exon (TM/M1, exon 2 of 2)", "Intron (TM/M1, intron 1 of 1)"]
